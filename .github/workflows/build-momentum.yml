@@ -29,6 +29,22 @@ jobs:
           mkdir android-project
           unzip momentum-android-source.zip -d android-project
           echo "android.useAndroidX=true" >> android-project/gradle.properties
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("android-project/app/build.gradle.kts")
+          s = p.read_text()
+          s = s.replace(
+              "android {\n",
+              """android {
+              compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }
+          """,
+              1
+          )
+          p.write_text(s)
+          PY
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
