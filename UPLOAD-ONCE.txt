@@ -1,0 +1,28 @@
+TAWAZUN — ONE-TIME GITHUB UPLOAD
+
+This package contains the complete Block 1 Android source and the GitHub Actions workflow.
+
+WHAT TO UPLOAD
+1. Extract this package on Windows (right-click the ZIP > Extract All).
+2. Open the extracted folder.
+3. In your GitHub repository, open Add file > Upload files.
+4. Upload BOTH items from the extracted folder in the SAME upload/commit:
+   - momentum-android-source.zip
+   - .github folder (which contains workflows/build-momentum.yml)
+5. Commit the upload. If GitHub asks to replace the existing momentum-android-source.zip or workflow, replace them.
+
+This keeps the existing Momentum website files untouched. Only the Android source archive and build workflow are updated.
+
+BUILD THE APK
+1. In the repository, open Actions.
+2. Select “Build TAWAZUN Android APK”.
+3. Click “Run workflow”.
+4. Wait for the run to finish.
+5. Open the successful run and download the artifact named “tawazun-debug-apk”.
+6. Extract the downloaded artifact; inside is app-debug.apk. Install it on your Android phone.
+
+IMPORTANT
+- The installed app is named TAWAZUN and uses application ID com.tawazun.app.
+- It installs separately from the old Momentum app; do not uninstall the old app.
+- The first build is the Block 1 foundation: welcome, profile setup, saved name, focus areas, personalised home and profile editing.
+- The GitHub Actions run is the actual compile check. I have prepared the project and workflow, but this environment does not have Gradle/Android SDK installed to execute that Android build locally.
