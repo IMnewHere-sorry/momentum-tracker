@@ -28,6 +28,7 @@ jobs:
         run: |
           mkdir android-project
           unzip momentum-android-source.zip -d android-project
+          echo "android.useAndroidX=true" >> android-project/gradle.properties
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
