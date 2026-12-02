@@ -1,6 +1,6 @@
 name: Build Momentum Android APK
 
-on:
+"on":
   workflow_dispatch:
 
 permissions:
